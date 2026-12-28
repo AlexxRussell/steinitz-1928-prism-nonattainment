@@ -1,0 +1,122 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{RGB}{14,64,83}
+\definecolor{warm}{RGB}{149,61,22}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Non-attainment of the isoperimetric infimum for prism types},
+  pdfauthor={Alexander J. D. Russell}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Non-attainment for prism types}
+\fancyhead[R]{\small A. J. D. Russell}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.4pt}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\widowpenalty=10000
+\clubpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pn}{\mathcal P_n}
+\newcommand{\D}{\mathcal D}
+\newcommand{\av}[2]{\langle #1 \rangle_{#2}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{#1}}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tsp}{\mathsf T}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\eqn}[1]{\eqref{#1}}
+\newcommand{\sect}[1]{Section~\ref{#1}}
+\newcommand{\unit}[2]{\dfrac{(#1)}{#2}}
+\DeclareMathSizes{8.4}{8.4}{6}{5}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Non-attainment of the isoperimetric infimum\\[4pt]
+for prism types\par}
+\vspace{12pt}
+{\large Alexander J. D. Russell\par}
+\vspace{3pt}
+\href{https://orcid.org/0009-0005-1759-4460}{\small ORCID 0009-0005-1759-4460}
+\end{center}
+
+\begin{abstract}
+A convex polyhedron of the combinatorial type of an $n$-gonal prism
+can always be improved at fixed surface area when $n\ge6$. This answers
+Steinitz's non-attainment question for $n\ge8$ and includes the hexagonal
+and heptagonal cases. The bases need not be parallel. At a putative minimum,
+a variation involving the entire cycle of quadrilaterals and a second
+variation on each individual quadrilateral give incompatible bounds
+on the volume. A change of coordinates reduces the local estimate to
+positivity of quadratics on five parameter boxes. We give the full
+rational certificate and a formal proof in Lean. After normalization,
+every minimizing sequence has a subsequence converging to a polyhedron
+of a different type with the infimal quotient.
+\end{abstract}
+
+\section{The problem}\label{problem}
+Consider a bounded convex polyhedron $P$ in $\R^3$ with nonempty interior.
+Write $S(P)$ for its total surface area, $V(P)$ for its volume, and
+\[
+ \kappa(P)=S(P)^3/V(P)^2,\qquad b_n=\inf_{P\in\Pn}\kappa(P).
+\]
+Here $\Pn$ consists of the realizations of the face lattice of an
+$n$-gonal prism. There are two disjoint $n$-gons called caps and a cycle
+of $n$ quadrilaterals called sides. At each vertex a cap meets two
+consecutive sides. The definition imposes no relation between the
+directions of the caps.
+
+Steinitz showed that for $n\ge8$ one can improve on the best ordinary
+prism while preserving its combinatorial type~\cite{steinitzI}.
+His second paper asks whether the infimum for those types is reached
+only on passing to a limiting type~\cite[\S13, p.~138]{steinitzII}.
+The recent formulation in~\cite[Question 20(2), pp.~41--42]{forgotten}
+includes $n=6,7$, for which that collection also gives strict comparisons
+with regular prisms. A comparison alone leaves open the possibility
+of a better, asymmetric minimizer.
+
+\begin{theorem}\label{main}
+For every $n\ge6$ we have $0<b_n<\kappa(P)$ for every $P\in\Pn$.
+Every minimizing sequence, scaled to volume one and translated to put
+a marked vertex at the origin, has a Hausdorff convergent subsequence.
+Every nonempty compact Hausdorff limit at unit volume is a convex
+polyhedron of volume one and quotient $b_n$ outside $\Pn$.
+In any converging labeling of vertices and unit facet normals, either
+two vertices coalesce or three normals incident at a vertex become
+linearly dependent.
+\end{theorem}
+
+Scaling preserves $\kappa$, so the strict inequality gives a member of
+the same type with larger volume at the original surface area. We do
+not need to identify the optimal limiting type or to exclude all local
+minima.
+
+\paragraph{Plan of proof.}
+Unit supports at a putative minimum give $\kappa=27V$.
+For a side of area $F$ put $D_*=4/F$, the determinant of a dual
+basis. We construct a quantity $U$ on each side. Varying the entire
+belt gives $\sum FU\le\lambda V$, with $\lambda=2.0059$ for six sides
+and $7/3$ otherwise. Varying one side gives a constraint strong enough
+to force $U>D_*/\sqrt3$. Summing leads to $4n/\sqrt3<\lambda V$,
+incompatible with an explicit competitor. All terminating decimals
+in inequalities denote rational numbers.
+
+\input{variation}
+\input{comparison}
+\input{side}
+\input{cycle}
+\input{reduction}
+\input{certificate}
+\input{boundary}
+\appendix
+\input{controls}
+\clearpage
+\input{formal}
+\input{references}
+\end{document}

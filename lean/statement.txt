@@ -1,0 +1,27 @@
+∀ n : ℕ, 6 ≤ n →
+  let Prism := fun K : Set (ℝ × ℝ × ℝ) =>
+    ∃ d : SteinitzPrism.Mesh.Closure.Trace n,
+      SteinitzPrism.Mesh.Closure.Incidence d ∧
+      SteinitzPrism.Mesh.Closure.body (SteinitzPrism.Mesh.Closure.planes d) = K
+  let S := SteinitzPrism.Mesh.Closure.Tiling.surfaceArea
+  let V := (MeasureTheory.volume : MeasureTheory.Measure (ℝ × ℝ × ℝ)).real
+  let I := fun K => (S K) ^ 3 / (V K) ^ 2
+  let b := sInf {r : ℝ | ∃ K, Prism K ∧ I K = r}
+  let Minimizes := fun A : ℕ → Set (ℝ × ℝ × ℝ) =>
+    (∀ k, Prism (A k)) ∧ Filter.Tendsto (fun k => I (A k)) Filter.atTop (nhds b)
+  let Limit := fun K : Set (ℝ × ℝ × ℝ) =>
+    IsCompact K ∧ Convex ℝ K ∧ (interior K).Nonempty ∧ V K = 1 ∧
+    I K = b ∧ ¬ Prism K ∧
+    ∃ d : SteinitzPrism.Mesh.Closure.Trace n, K = SteinitzPrism.Mesh.Closure.hull d ∧
+      SteinitzPrism.Mesh.Closure.Boundary d ∧ SteinitzPrism.Mesh.Closure.Tiling.Geometric d ∧
+      SteinitzPrism.Mesh.Closure.Degenerates d
+  (∃ K, Prism K) ∧ 0 < b ∧
+  (∀ K, Prism K → IsCompact K ∧ Convex ℝ K ∧ (interior K).Nonempty ∧
+    0 < S K ∧ 0 < V K ∧ b < I K ∧ ∃ L, Prism L ∧ I L < I K) ∧
+  (∃ A, Minimizes A) ∧
+  (∀ A, Minimizes A →
+    ∃ (B : ℕ → Set (ℝ × ℝ × ℝ)) (φ : ℕ → ℕ) (K : Set (ℝ × ℝ × ℝ)),
+      (∀ k, SteinitzPrism.Mesh.Closure.ScaledCopy n (A k) (B k)) ∧ StrictMono φ ∧
+      Limit K ∧ Filter.Tendsto (fun k => Metric.hausdorffDist (B (φ k)) K) Filter.atTop (nhds 0)) ∧
+  ∀ A K, Minimizes A → (∀ k, V (A k) = 1) → IsCompact K → K.Nonempty →
+    Filter.Tendsto (fun k => Metric.hausdorffDist (A k) K) Filter.atTop (nhds 0) → Limit K

@@ -1,0 +1,7 @@
+import SteinitzPrism.BoxTables
+
+namespace SteinitzPrism.Packing
+
+theorem panel1_pass6 : check6 panel1 = true := by decide +kernel
+
+end SteinitzPrism.Packing

@@ -1,0 +1,100 @@
+\section{The formal statement and its verification}\label{formal}
+The accompanying Lean 4.33.1 development ends in
+\texttt{steinitz\_prism\_full} in \texttt{Verify.lean}. Here we describe
+its representation of the objects in Theorem~\ref{main} and the main
+differences in the proofs.
+
+\paragraph{Bodies and labels.}
+The objects quantified over are sets of triples of real numbers.
+Membership in $\Pn$ is witnessed by $n+2$ planes with unit normals
+and $2n$ independently supplied points. The set equals the intersection
+of the closed half-spaces. Point $(s,i)$ lies on cap $s$, side $i$
+and side $i+1$ cyclically, and is strictly inside every other half-space.
+Every realization in the question admits these data by reading off
+its vertices and outward normals. Conversely, at each assigned point
+the three adjacent differences relax exactly one of the three active
+constraints each. This proves independence of the active normals.
+The incident rays give the entire feasible cone, by the same sign
+argument as in \sect{boundary}. In particular one can maximize any
+linear functional over the labels and obtain a maximum on the
+intersection. Separation gives equality with their convex hull.
+The formal proof derives the determinant signs around both caps,
+interchanging cap names if necessary. It assumes no orientation
+convention on the input.
+
+\paragraph{Volume and area.}
+Volume is Lebesgue measure on $\R\times\R\times\R$.
+For an interior point $z$ and a supporting plane $A$ with unit normal,
+write $P_A$ for the pyramid with apex $z$ and base $K\cap A$.
+The definition of \texttt{surfaceArea} uses the sum
+\[
+ \sum_A \frac{3\,V(P_A)}{\operatorname{dist}(z,A)}
+\]
+over outward supporting planes, choosing $z$ in the interior.
+The development proves that for any such $z$ the only possible
+nonzero terms come from finitely many planes. It identifies each term
+with the sum of Euclidean triangle areas on that plane. This recovers
+the usual surface area for both the original body and the limit, even
+if multiple labeled facets share one supporting plane.
+
+In detail, triangle fans cover the frontier, and coning these triangles
+to $z$ covers the body. Positive-volume intersections of distinct
+cells are excluded by separation of their interiors. At the limit,
+an overlap of two open nondegenerate tetrahedra would persist under
+small changes of their vertices by continuity of barycentric coordinates.
+Degenerate cells have zero measure. For the tetrahedron formula the
+unit cube is partitioned into six order simplices up to null sets,
+and linear change of variables gives the absolute determinant divided
+by six. Distinct supporting pyramids meet in a null set since the two
+linear functionals normalized to have value one at their bases would
+have to agree there in coordinates about $z$.
+The identities between the finite sums and the intrinsic quantities
+allow passage to the limit by continuity of the sums.
+
+\paragraph{A finite compactness estimate.}
+The formal diameter bound avoids integration over the sphere. For a
+triangle with vertices $o,o+a,o+b$ in the polyhedron use the points
+$o+t a+t^2b$ at $2(n+2)+1$ equally spaced parameters in $[0,1/2]$.
+Follow rays in a common unit direction $v$ to the boundary. Three hits
+must lie on the same facet. Their oriented doubled area projected
+perpendicular to $v$ is, up to sign,
+\[
+ (t_1-t_3)(t_2-t_3)(t_2-t_1)\det(v,a,b).
+\]
+The parameter gaps are bounded below in terms of $n$. A facet area
+bound thus controls these determinants, and the unit volume identity
+gives a diameter bound. The formal proof needs only boundedness for
+each fixed $n$.
+
+\paragraph{The finite test.}
+The ten \texttt{Cells} modules prove the five tests for each of the two
+pairs in~\eqn{params} by kernel reduction. They use a common elevated
+multidegree $(23,27,5,5)$. For a monomial with exponent tuple
+$(i,j,k,l)$ the packed representation uses the power of $2^{192}$
+at position $i+24(j+28(k+6l))$. The proof checks degree bounds for the
+encoding and bounds the sum of absolute coefficients for differences.
+If the encoded difference vanishes and this sum is smaller than the
+radix, reduction modulo the radix and induction force every coefficient
+difference to vanish. A fixed offset stores the signed linear column.
+Recursive splitting then verifies the five quadratic coefficients
+at $24192$ positions in each box. Homogenized nonnegative coordinates
+give strictness from the constant row. Any endpoint not charted by
+finite coordinates is excluded by the proved data bounds or covered
+by a neighboring box. The scripts in the arithmetic supplement serve
+as separate checks. No output from those programs is assumed in the
+formal proof.
+
+\paragraph{Reproduction.}
+The supplement includes the source files, the toolchain and library
+revisions, and an independent type check for the final theorem.
+The entry point for the rational tests is \texttt{arithmetic/verify.py}
+under Python 3.12 with python-flint 0.9.0 and NumPy 2.5.5.
+Its two polynomial computations work over exact rings. The separate
+interpolation and comparison programs need only the Python standard
+library. They can be run without compiling the formal development.
+
+The supplementary file \texttt{Closing.lean} proves
+Proposition~\ref{margin} as \texttt{steinitz\_prism\_margin}.
+It also checks \texttt{steinitz\_prism\_labels}, the singularity conclusion
+with the supplied labeling and convergence hypotheses only on the two
+arrays of points and unit normals.

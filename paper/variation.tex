@@ -1,0 +1,138 @@
+\section{Plane variations at a minimum}\label{variation}
+Assume for a contradiction that $P\in\Pn$ minimizes $\kappa$.
+Write its facet inequalities as $N_i\cdot x\le h_i$, with $|N_i|=1$,
+and take the origin inside. We may vary all planes independently
+in a neighborhood. Indeed, boundedness gives
+$\min_{|u|=1}\max_i N_i\cdot u>0$, which bounds the perturbed bodies
+uniformly. Each vertex triple stays independent and strictly satisfies
+the other inequalities. Any additional vertices along a sequence of
+perturbations tending to zero have a converging subsequence with a fixed
+triple of active planes. Its limit belongs to all three planes of the
+old body. Simplicity makes this an old vertex triple, already counted.
+This proves persistence of the incidences.
+
+\subsection{The area form of a polygon}
+We first give a short planar argument for the equality case needed
+below. For a polygon with cyclic outward unit normals, let
+$\theta_i\in(0,\pi)$ be the angle from normal $i$ to the next.
+Intersecting adjacent lines gives the vector of edge lengths $Lh$
+at supports $h$, where
+\[
+ (Lh)_i=\frac{h_{i-1}-h_i\cos\theta_{i-1}}{\sin\theta_{i-1}}
+       +\frac{h_{i+1}-h_i\cos\theta_i}{\sin\theta_i}.
+\]
+The matrix $L$ is symmetric. Signed triangles give the area
+$h^\tsp Lh/2$.
+
+\begin{lemma}\label{planar}
+If $h$ gives a strictly convex polygon and $h^\tsp Lv=0$, then
+$v^\tsp Lv\le0$. Equality holds exactly for translations.
+\end{lemma}
+\begin{proof}
+Translations lie in the kernel and can realize arbitrary values at
+two consecutive normals. The equations $Lv=0$ then determine every
+other value. Thus these translations exhaust the kernel.
+
+If the first normal lacks an antipode, insert that antipode with
+the support of the intersection of its two new neighbors. This is a
+linear extension on support vectors. By the length formula the inserted
+length is zero and the old lengths are unchanged, so the quadratic
+form is preserved. On the subspace where the two opposite supports
+sum to zero, a translation makes both zero. The form now splits into
+two blocks, one for each open semicircle. In a block the vector
+$w_i=\sin\phi_i>0$, with $\phi_i$ measured from the starting normal
+of the semicircle, lies in its kernel by translation parallel to the
+endpoint lines. Hence the form on the interior entries $z$ is
+\[
+ -\sum_{i,i+1\ {\rm interior}}\frac{w_iw_{i+1}}{\sin\theta_i}
+ \left(\frac{z_i}{w_i}-\frac{z_{i+1}}{w_{i+1}}\right)^2.
+\]
+Indeed the off-diagonal entries agree and the null equation fixes
+the diagonals. This proves nonpositivity on a subspace of codimension
+at most one in the original variables. On quotienting by translations,
+the form is nondegenerate with one positive direction since $h^\tsp Lh>0$.
+The orthogonal complement of $h$ for this form is negative definite
+in the quotient.
+\end{proof}
+
+\subsection{Tangency and the contact points}
+For smooth changes of the planes we have
+\begin{equation}\label{first}
+ V'=\sum_i\int_{\text{facet }i}(h_i'-N_i'\cdot x)\dd A .
+\end{equation}
+To see this, triangulate each facet using its vertices and cone to the
+origin. Vertices depend smoothly on the planes by triple intersection.
+Transport each tetrahedron affinely. Differentiation of its determinant
+integrates the divergence of the velocity. Velocities agree on common
+triangles, so internal fluxes cancel. Differentiating the boundary plane
+equation gives the displayed normal velocity.
+
+With fixed normals, vertices are linear in $h$ and $V$ is locally a
+homogeneous cubic. Put $F_i=\partial_iV$, the facet area by~\eqn{first}.
+Then $S=\mathbf1^\tsp\nabla V$. Stationarity and homogeneity give
+\[
+ 3\nabla S/S=2\nabla V/V,\qquad V''h=2\nabla V,\qquad
+ V''w=0,\quad w=\mathbf1-\frac{S}{3V}h ,
+\]
+where $V''$ is the support Hessian. Along $h+\tau w$ we have
+$F_i'(0)=0$ for each $i$. In its translating plane each facet polygon
+has fixed edge directions and affine supports. Lemma~\ref{planar}
+gives $F_i''(0)\le0$. Twice differentiating $3V=\sum_i h_iF_i$ along
+the line gives $\sum_i h_i F_i''(0)=0$, because $w^\tsp V''w=0$.
+All $h_i>0$, so every facet translates to first order. Common vertices
+and connectivity make these velocities one translation $d$. This yields
+\[
+ h_i=(3V/S)(1-N_i\cdot d).
+\]
+Translate and scale to unit supports. Now $S=3V$ and $\kappa=27V$
+throughout normal variations with these supports.
+
+With $v_i=N_i'\perp N_i$, write $\delta_i(x)=v_i\cdot x$. Varying the
+normals one at a time in~\eqn{first} puts each area centroid at the
+point of contact $N_i$. Integrating constant fields and the linear
+fields $x_a\,\mathbf e_b$ by divergence gives
+\begin{equation}\label{moment}
+ \sum_i F_i=3V,\qquad \sum_i F_i N_i=0,\qquad
+ \sum_i F_iN_iN_i^\tsp=V\Id.
+\end{equation}
+For fixed $i$, expansion shows that
+$\sum_jF_j(1+3N_i\cdot N_j)^2=12V$. The $j=i$ term alone gives
+\begin{equation}\label{facebound}
+ F_i\le3V/4.
+\end{equation}
+
+\subsection{The angular Hessian}
+Move each normal along a great circle at its prescribed constant
+speed, allowing zero speed. Write $\av{\,\cdot\,}{A}$ for the mean
+over a face or edge $A$. At an edge $E=ij$ write $\ell_E$ for its
+length and $\theta\in(0,\pi)$ for the angle between its normals.
+Its line has distance $d=(1-\cos\theta)/\sin\theta$ from either contact.
+
+\begin{lemma}\label{angular}
+The second derivative of volume along this motion satisfies
+\begin{equation}\label{second}
+ 0\le Q=\sum_i F_i\bigl(|v_i|^2+4\av{\delta_i^2}{i}\bigr)
+ -\sum_{E=ij}\frac{\ell_E}{\sin\theta}\av{(\delta_i-\delta_j)^2}{E}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+On a triangle of face $i$, split the affine velocity as
+$-\delta_iN_i+Y_i$ with $Y_i$ tangential. Differentiating the Gram
+matrix of its two edge vectors gives the relative area rate
+$\operatorname{div}_iY_i$ since the normal component contributes zero
+to that derivative. As $N_i''=-|v_i|^2N_i$, the material derivative
+of $-N_i'\cdot x$ is $|v_i|^2-v_i\cdot Y_i$. Including area variation
+in~\eqn{first} gives $|v_i|^2-\operatorname{div}_i(\delta_iY_i)$.
+Internal triangle fluxes cancel.
+
+At an edge $ij$ the adjacent plane gives
+$Y_i\cdot N_j=\cos\theta\,\delta_i-\delta_j$. Divide by $\sin\theta$
+to obtain the outward conormal velocity. Pairing both boundary fluxes
+leaves
+\[
+ d(\delta_i^2+\delta_j^2)-(\delta_i-\delta_j)^2/\sin\theta .
+\]
+On face $i$ the planar divergence of $(x-N_i)\delta_i^2$ equals
+$4\delta_i^2$. The first terms thus yield exactly the face moments
+in~\eqn{second}. The sign follows from minimality.
+\end{proof}
