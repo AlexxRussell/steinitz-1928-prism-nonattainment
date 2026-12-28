@@ -1,6 +1,6 @@
 # Non-attainment of the isoperimetric infimum for prism types
 
-**Alexander J. D. Russell** · [ORCID 0009-0005-1759-4460](https://orcid.org/0009-0005-1759-4460)
+**Alexander J. D. Russell** · [ORCID 0009-0005-1759-4460](https://orcid.org/0009-0005-1759-4460) · Version 1.0.0 · Zenodo DOI: [10.5281/zenodo.25723848](https://doi.org/10.5281/zenodo.25723848)
 
 For every integer $n\ge6$, each convex polyhedron of the combinatorial type of an $n$-gonal prism admits another of the same type with strictly smaller $S^3/V^2$. Here $S$ is total surface area and $V$ is volume. Neither parallelism nor congruence of the caps is assumed. This answers [Question 20(2) of *Forgotten open questions*](https://hexagonmath.org/pdf/2612.07480v1#page=42), including the hexagonal and heptagonal cases.
 
