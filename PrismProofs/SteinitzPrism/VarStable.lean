@@ -25,7 +25,8 @@ theorem second_order_test {f g : ℝ → ℝ} {c : ℝ} (hmin : IsLocalMin f 0)
   have hslope := hasDerivAt_iff_tendsto_slope.mp hg0
   have hneg : ∀ᶠ t in 𝓝[≠] (0 : ℝ), slope g 0 t < 0 := hslope.eventually (gt_mem_nhds hc)
   have hneg' : ∀ᶠ t in 𝓝[>] (0 : ℝ), slope g 0 t < 0 :=
-    hneg.filter_mono (nhdsWithin_mono _ (fun x (hx : 0 < x) => ne_of_gt hx))
+    hneg.filter_mono (nhdsWithin_mono (0 : ℝ)
+      (show Set.Ioi (0 : ℝ) ⊆ ({0} : Set ℝ)ᶜ from fun ⦃_⦄ hx => ne_of_gt hx))
   have hall : ∀ᶠ t in 𝓝 (0 : ℝ), HasDerivAt f (g t) t ∧ f 0 ≤ f t := hg.and hmin
   obtain ⟨ε, hε, hεP⟩ := Metric.eventually_nhds_iff.mp hall
   obtain ⟨δ, hδ, hδP⟩ := Metric.eventually_nhds_iff.mp (eventually_nhdsWithin_iff.mp hneg')

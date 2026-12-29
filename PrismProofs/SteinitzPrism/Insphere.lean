@@ -5,6 +5,8 @@ public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.Module
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.Analysis.Calculus.Deriv.Inv
 
 @[expose] public section
 

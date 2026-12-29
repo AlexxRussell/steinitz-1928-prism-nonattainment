@@ -11,7 +11,7 @@ namespace SteinitzPrism.Mesh
 noncomputable section
 
 /-- The first cap in the table has positive cyclic orientation. -/
-private def faceIndex : Face 6 → Fin 8
+def faceIndex : Face 6 → Fin 8
   | .inl s => if s then 0 else 1
   | .inr i => ⟨2 + i.val, by omega⟩
 

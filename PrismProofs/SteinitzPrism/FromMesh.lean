@@ -355,27 +355,27 @@ end Tilt
 variable {n : ℕ} {P : Planes n}
 
 
-private theorem top_sum (h : OpenPrism P) (ht : Tangent P) (hc : Centered P) (r : Fin n) :
+theorem top_sum (h : OpenPrism P) (ht : Tangent P) (hc : Centered P) (r : Fin n) :
     area P (cap true) = ∑ i, (shape P i).F * ap (shape P i).p (shape P i).q / 4 := by
   rw [triangle_sum P true r]
   exact sum_congr rfl (fun i _ => upper_area h ht hc i)
 
-private theorem bottom_sum (h : OpenPrism P) (ht : Tangent P) (hc : Centered P) (r : Fin n) :
+theorem bottom_sum (h : OpenPrism P) (ht : Tangent P) (hc : Centered P) (r : Fin n) :
     area P (cap false) = ∑ i, (shape P i).F * am (shape P i).p (shape P i).q / 4 := by
   rw [triangle_sum P false r]
   exact sum_congr rfl (fun i _ => lower_area h ht hc i)
 
-private theorem top_third (h : OpenPrism P) (ht : Tangent P) (hc : Centered P) (i : Fin n) :
+theorem top_third (h : OpenPrism P) (ht : Tangent P) (hc : Centered P) (i : Fin n) :
     (shape P i).F * ap (shape P i).p (shape P i).q / 4 ≤ area P (cap true) / 3 := by
   rw [← upper_area h ht hc i]
   exact Cap.cap_triangle h ht hc true (prev i)
 
-private theorem bottom_third (h : OpenPrism P) (ht : Tangent P) (hc : Centered P) (i : Fin n) :
+theorem bottom_third (h : OpenPrism P) (ht : Tangent P) (hc : Centered P) (i : Fin n) :
     (shape P i).F * am (shape P i).p (shape P i).q / 4 ≤ area P (cap false) / 3 := by
   rw [← lower_area h ht hc i]
   exact Cap.cap_triangle h ht hc false (prev i)
 
-private theorem closure_in_frame (h : OpenPrism P) (ht : Tangent P)
+theorem closure_in_frame (h : OpenPrism P) (ht : Tangent P)
     {b c : ℝ} (hp : P.normal (cap true) = (b,0,c)) (hm : P.normal (cap false) = (b,0,-c))
     (v : Vec3) :
     area P (cap true) * dot3 v (b,0,c) + area P (cap false) * dot3 v (b,0,-c)
@@ -384,7 +384,7 @@ private theorem closure_in_frame (h : OpenPrism P) (ht : Tangent P)
   rw [Flux.sum_faces, hp, hm] at he
   exact he
 
-private theorem second_in_frame (h : OpenPrism P) (ht : Tangent P) (hc : Centered P)
+theorem second_in_frame (h : OpenPrism P) (ht : Tangent P) (hc : Centered P)
     {b c : ℝ} (hp : P.normal (cap true) = (b,0,c)) (hm : P.normal (cap false) = (b,0,-c))
     (v : Vec3) :
     area P (cap true) * dot3 v (b,0,c) ^ 2 + area P (cap false) * dot3 v (b,0,-c) ^ 2

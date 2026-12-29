@@ -1,6 +1,8 @@
 module
 
 public import PrismProofs.SteinitzPrism.VariationRate
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.Analysis.Calculus.Deriv.Inv
 
 @[expose] public section
 
