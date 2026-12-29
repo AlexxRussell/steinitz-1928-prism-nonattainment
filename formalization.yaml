@@ -1,0 +1,142 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+
+project:
+  name: Non-attainment of the isoperimetric infimum for prism types
+  description: For every n ≥ 6 the infimum of surface area cubed divided by volume squared over
+    convex polyhedra of n-gonal prism type is positive. Each such polyhedron admits a strict improvement
+    within the same type. Normalizing a minimizing sequence gives a Hausdorff convergent subsequence.
+    Every nonempty compact limit at unit volume has the infimal quotient and a different type.
+    In any convergent labelling, vertices collide or a triple of incident normals becomes dependent.
+  authors:
+    - Alexander J. D. Russell
+  responsible_maintainers:
+    - Alexander J. D. Russell
+  license: MIT
+
+classification:
+  arxiv:
+    - math.MG
+  msc2020:
+    - 52B60
+    - 52B10
+    - 52A40
+
+sources:
+  - title: Non-attainment of the isoperimetric infimum for prism types
+    authors:
+      - Alexander J. D. Russell
+    id: https://doi.org/10.5281/zenodo.25723848
+    location: v1.0.0, Theorem 1, Section 1, and the boundary argument
+    type: paper
+    relationship: formalizes
+    author_endorsement: participated
+    note: Prism type is specified by the exact vertex and facet incidences, without assuming parallel
+      caps. Unit volume and a marked vertex fix a normalization. The comparison includes the singularity
+      statement for arbitrary converging labels and a uniform gap for separated configurations.
+  - title: Über isoperimetrische Probleme bei konvexen Polyedern
+    authors:
+      - Ernst Steinitz
+    id: https://doi.org/10.1515/crll.1928.159.133
+    location: Journal für die reine und angewandte Mathematik 159 (1928), Section 13, page 138
+    type: paper
+    relationship: background
+    note: The historical question on attaining the infimum for n ≥ 8.
+  - title: 'Forgotten open questions: from classical works of mathematics, the Nine Chapters to
+      Ernst Steinitz'
+    contributors:
+      - name: Floris Alderliefste
+        role: coordinator
+    id: https://hexagonmath.org/pdf/2612.07480v1#page=41
+    location: Question 20(2), pages 41 to 42
+    type: other
+    relationship: background
+    note: The modern question includes n = 6 and n = 7.
+
+related_formalizations:
+  - id: https://github.com/AlexxRussell/steinitz-1928-prism-nonattainment/tree/7b8e44a7148f39929c98d0e33f70e436e620af64/lean
+    relationship: builds-on
+    note: The 147 original source modules include both the normalized limiting body proof and
+      the two results on labels. The Challenge spells out all geometric predicates.
+
+status:
+  scope: Prism type is specified by the exact vertex and facet incidences, without assuming parallel
+    caps. Unit volume and a marked vertex fix a normalization. The comparison includes the singularity
+    statement for arbitrary converging labels and a uniform gap for separated configurations.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: steinitz_prism_full
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      literature_dependencies: []
+    - declaration: steinitz_prism_labels
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      literature_dependencies: []
+    - declaration: steinitz_prism_margin
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: Assistance with proof search, computation, drafting and Lean formalization for
+        the original paper.
+    - method: agent
+      models:
+        - OpenAI GPT-6
+      tool_setup: Lean 4.37.1 module migration, Mathlib compatibility, comparison of statements
+        and build checks.
+  notes: Alexander J. D. Russell directed the work and takes responsibility for the mathematics
+    and formalization. The source archive records the original verification.
+
+fidelity:
+  divergences: Surface area is recovered from supporting pyramids. The public boundary statement
+    records the convex hull, weak incidences, exact half-spaces, change of type and degeneration.
+    The internal proof additionally certifies the triangulation and oriented area identities.
+    No claim is made for pentagonal prisms or uniqueness of a limiting type.
+
+review:
+  status: self-assessed
+  notes: The statements and proof sources were checked against the published release. The Solution
+    is built independently of the Challenge. No external human peer review of this port is claimed.
+
+alignment:
+  statements:
+    - source: Theorem 1, first three sentences
+      lean: steinitz_prism_full
+      module: Solution
+      status: proved
+      note: Positive infimum, strict improvement, normalization, compactness and the different
+        limiting type.
+    - source: Theorem 1, last sentence
+      lean: steinitz_prism_labels
+      module: Solution
+      status: proved
+      note: Singularity in every converging labelling of vertices and normals.
+    - source: Boundary argument and the margin corollary in Closing.lean
+      lean: steinitz_prism_margin
+      module: Solution
+      status: proved
+      note: A fixed positive separation gives a positive uniform gap at unit volume.

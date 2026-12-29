@@ -1,24 +1,35 @@
 # Non-attainment of the isoperimetric infimum for prism types
 
-**Alexander J. D. Russell** · [ORCID 0009-0005-1759-4460](https://orcid.org/0009-0005-1759-4460) · Version 1.0.0 · Zenodo DOI: [10.5281/zenodo.25723848](https://doi.org/10.5281/zenodo.25723848)
+Alexander J. D. Russell · [ORCID 0009-0005-1759-4460](https://orcid.org/0009-0005-1759-4460) · [Paper](https://doi.org/10.5281/zenodo.25723848) · [Lean 4.33.1 release](https://github.com/AlexxRussell/steinitz-1928-prism-nonattainment/tree/v1.0.0)
 
-For every integer $n\ge6$, each convex polyhedron of the combinatorial type of an $n$-gonal prism admits another of the same type with strictly smaller $S^3/V^2$. Here $S$ is total surface area and $V$ is volume. Neither parallelism nor congruence of the caps is assumed. This answers [Question 20(2) of *Forgotten open questions*](https://hexagonmath.org/pdf/2612.07480v1#page=42), including the hexagonal and heptagonal cases.
+Can a convex polyhedron with the face lattice of an $n$-gonal prism minimize the quotient $S^3/V^2$ within that type? Here $S$ is surface area and $V$ is volume. The answer is **no for every $n\ge6$**, even when the caps are free to tilt and change shape.
 
-Normalize a minimizing sequence to volume one and translate a marked vertex to the origin. Some subsequence converges in Hausdorff distance. Every nonempty compact limit at unit volume is a convex polyhedron of volume one, with the infimal quotient and a different face lattice. In a converging labeling, either two vertices coalesce or an incident triple of unit normals becomes dependent. The result leaves the pentagonal question and the identity of the best limiting type open.
+## The infimum and its limits
 
-## Reading the proof
+Write $b_n$ for the infimum. Every prism of this type has a quotient strictly above $b_n>0$, and another prism of the same type has a smaller quotient. Scale a minimizing sequence to unit volume and put a marked vertex at the origin. Some subsequence converges in Hausdorff distance. Any nonempty compact limit of a unit-volume minimizing sequence is a convex polyhedron of unit volume and quotient $b_n$ outside the original prism type.
 
-1. [Read the paper](paper/prism.pdf). The two necessary second-variation inequalities are incompatible. One uses the entire cycle of quadrilaterals and the other uses one quadrilateral at a time. A change of variables makes the latter test quadratic. Appendix A supplies all 112 rational controls, shared by the two size ranges.
-2. [Inspect the formal statement](lean/Verify.lean) at `steinitz_prism_full`. Appendix B explains the representation of polyhedra, the area and volume functions, and the finite arithmetic. The [two corollaries](lean/SteinitzPrism/Closing.lean) give a uniform gap under separation and the singularity statement in the original labels.
-3. [Run the Lean checks](lean/README.md) with Lean 4.33.1 and the locked dependencies. The formal proof checks the finite inequalities inside the kernel.
-4. [Reproduce the arithmetic independently](arithmetic/README.md) by expanding polynomials and by interpolating rational values. These scripts are optional for Lean. The [typesetting instructions](paper/README.md) explain how to rebuild the PDF.
+[Steinitz's question](https://doi.org/10.1515/crll.1928.159.133) concerns $n\ge8$. The [modern formulation](https://hexagonmath.org/pdf/2612.07480v1#page=41) includes the hexagonal and heptagonal cases. The pentagonal case and the identity of the optimal limiting type remain open in this work.
 
-The file `SHA256SUMS` covers every other file in this directory and its subdirectories. From this directory run `shasum -a 256 -c SHA256SUMS` or `sha256sum -c SHA256SUMS` before building.
+## Reading the statements
 
-## Acknowledgements and use of automated tools
+* `steinitz_prism_full` uses two caps and a cyclic sequence of sides. Each vertex lies on its cap and two consecutive sides, with strict slack at every other face. Surface area is computed on the body itself. For an interior point and a supporting plane at height $h$, three times the volume of the pyramid over the contact set divided by $h$ is the face contribution. This formula applies to the limit as well. The [intrinsic area proof](PrismProofs/SteinitzPrism/IntrinsicArea.lean) relates it to the labelled surface sum.
+* `steinitz_prism_labels` applies to **every** converging choice of labelled vertices and normals. Two vertices coalesce or a triple of incident normals becomes linearly dependent.
+* `steinitz_prism_margin` gives a positive gap above $b_n$ if the squared vertex separations and absolute determinants of the incident normal triples have a common positive lower bound at unit volume.
 
-I directed the investigation and take responsibility for the mathematics and its interpretation. AI tools assisted with proof search, exact computation, formalization, review and writing. The formal proof can be checked with the unmodified Lean kernel using only `propext`, `Classical.choice` and `Quot.sound`.
+## Proof route
 
-## License
+At a proposed minimum, varying the full belt of quadrilaterals bounds a weighted sum from above. Varying a single quadrilateral gives an incompatible lower bound. The [local polynomial estimates](PrismProofs/SteinitzPrism/SimplexBounds.lean) and [comparison bodies](PrismProofs/SteinitzPrism/Comparators.lean) treat the two size ranges with exact arithmetic. The [body argument](PrismProofs/SteinitzPrism/BodyConclusion.lean) gives compactness and the change of type. [Closing](PrismProofs/SteinitzPrism/Closing.lean) handles the original labels and the uniform gap.
 
-Dual license: CC-BY-4.0 for the manuscript and explanatory prose; MIT (see [LICENSE-CODE.txt](LICENSE-CODE.txt)) for the Lean formalization and arithmetic scripts.
+## Verification
+
+[Challenge.lean](Challenge.lean) states the results independently of the [proof library](PrismProofs.lean). [Solution.lean](Solution.lean) supplies the proofs and prints their axiom dependencies. Only the Challenge contains placeholders. The [comparator configuration](comparator.json) permits only `propext`, `Classical.choice` and `Quot.sound`.
+
+With Elan, Git and bubblewrap on Linux, run the following commands at the repository root. The toolchain and manifest pin Lean and Mathlib to 4.37.1.
+
+```sh
+lake exe cache get
+lake build
+lake comparator --config comparator.json
+```
+
+The [GitHub Actions workflow](.github/workflows/palomar.yml) runs Palomar's full mechanical preflight on pushes to `palomar`. [formalization.yaml](formalization.yaml) records provenance, scope, automated assistance and review. The [MIT licence](LICENSE) applies to my Lean code. The original paper retains its own licence.
