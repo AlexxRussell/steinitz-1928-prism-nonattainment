@@ -40,4 +40,12 @@ def verifyRows (n : Nat) (u : Five Fr) : Bool :=
   let cells := unpack v
   accept n u && sameFive v (Layout.grid.codes cells) && Layout.grid.test true cells
 
+def scanRows (n : Nat) (u : Five Fr) : Bool :=
+  let v := u.map (Fr.atDen n)
+  let cells := unpack v
+  accept n u && sameFive v (Layout.grid.codes cells) && Layout.grid.scan true cells
+
+theorem scanRows_eq (n : Nat) (u : Five Fr) : scanRows n u = verifyRows n u := by
+  simp only [scanRows, verifyRows, Layout.scan_eq]
+
 end SteinitzPrism.Packing

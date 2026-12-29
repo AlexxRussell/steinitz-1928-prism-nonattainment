@@ -6,6 +6,7 @@ public import PrismProofs.SteinitzPrism.BoxTables
 
 namespace SteinitzPrism.Packing
 
-theorem panel3_pass7 : check7 panel3 = true := by decide +kernel
+theorem panel3_pass7 : check7 panel3 = true :=
+  check7_of_scan (by decide +kernel)
 
 end SteinitzPrism.Packing

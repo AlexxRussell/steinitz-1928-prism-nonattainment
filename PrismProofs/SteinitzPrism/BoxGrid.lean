@@ -83,4 +83,15 @@ def Panel.test (u : Panel) (L r : Fr) : Bool :=
 def check6 (u : Panel) := u.test (Fr.rat 20059 10000) (Fr.rat 1 1)
 def check7 (u : Panel) := u.test (Fr.rat 7 3) (Fr.rat 19 20)
 
+def Panel.scan (u : Panel) (L r : Fr) : Bool :=
+  let v := u.coeffs L r
+  scanRows (denom v) v
+def scan6 (u : Panel) := u.scan (Fr.rat 20059 10000) (Fr.rat 1 1)
+def scan7 (u : Panel) := u.scan (Fr.rat 7 3) (Fr.rat 19 20)
+
+theorem check6_of_scan {u : Panel} (h : scan6 u = true) : check6 u = true :=
+  (scanRows_eq _ _).symm.trans h
+theorem check7_of_scan {u : Panel} (h : scan7 u = true) : check7 u = true :=
+  (scanRows_eq _ _).symm.trans h
+
 end SteinitzPrism.Packing
