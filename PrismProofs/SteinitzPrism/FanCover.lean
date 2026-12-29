@@ -17,10 +17,11 @@ def weights : Set Vec3 := {u | nonneg u ∧ total u ≤ 1}
 
 theorem weights_compact : IsCompact weights := by
   apply (isCompact_closedBall (0 : Vec3) 1).of_isClosed_subset
-  · refine IsClosed.inter ?_ (isClosed_le (show Continuous total by unfold total; fun_prop)
+  · change IsClosed {u : Vec3 | (0 ≤ u.1 ∧ 0 ≤ u.2.1 ∧ 0 ≤ u.2.2) ∧ total u ≤ 1}
+    refine IsClosed.and ?_ (isClosed_le (show Continuous total by unfold total; fun_prop)
       continuous_const)
-    exact (isClosed_le continuous_const (by fun_prop : Continuous (fun u : Vec3 => u.1))).inter
-      ((isClosed_le continuous_const (by fun_prop : Continuous (fun u : Vec3 => u.2.1))).inter
+    exact (isClosed_le continuous_const (by fun_prop : Continuous (fun u : Vec3 => u.1))).and
+      ((isClosed_le continuous_const (by fun_prop : Continuous (fun u : Vec3 => u.2.1))).and
        (isClosed_le continuous_const (by fun_prop : Continuous (fun u : Vec3 => u.2.2))))
   · rintro u ⟨⟨h₁,h₂,h₃⟩,ht⟩
     rw [mem_closedBall,dist_zero_right]
