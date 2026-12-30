@@ -108,6 +108,11 @@ automation:
         - OpenAI GPT-6
       tool_setup: Lean 4.37.1 module migration, Mathlib compatibility, comparison of statements
         and build checks.
+    - method: agent
+      models:
+        - Anthropic Claude Opus 5.6
+      tool_setup: Completion of the port, with a proof that the weight simplex is closed, a split
+        of the packed columns by shifts and masks, and build checks.
   notes: Alexander J. D. Russell directed the work and takes responsibility for the mathematics
     and formalization. The source archive records the original verification.
 
